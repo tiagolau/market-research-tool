@@ -571,6 +571,7 @@ async def dashboard():
                 </div>
 
                 <div class="status-dot" title="Online"></div>
+                <span id="demoBadge" class="hidden" style="font-size:11px;font-weight:600;background:#2D3277;color:#FFE600;padding:4px 10px;border-radius:3px;white-space:nowrap">DEMO</span>
             </div>
         </header>
 
@@ -743,6 +744,7 @@ async def dashboard():
                 const insights = data.insights || {};
 
                 document.getElementById('queryTitle').textContent = data.query || '-';
+                if (data.demo_mode) document.getElementById('demoBadge').classList.remove('hidden');
                 document.getElementById('avgPrice').textContent = fmt(stats.avg_price);
                 document.getElementById('recommendedPrice').textContent = fmt(insights.recommended_price);
                 document.getElementById('totalItems').textContent = data.total_items || '0';
@@ -817,7 +819,7 @@ async def dashboard():
                 const html = sellers.slice(0, 5).map((s, i) =>
                     '<tr>' +
                     '<td><span class="rank-badge">' + (i + 1) + '</span></td>' +
-                    '<td class="seller-name">Vendedor #' + s.seller_id + '</td>' +
+                    '<td class="seller-name">' + (s.nickname || 'Vendedor #' + s.seller_id) + '</td>' +
                     '<td class="price-cell">' + fmt(s.avg_price) + '</td>' +
                     '<td>' + s.count + '</td>' +
                     '<td class="sales-cell">' + s.sold_quantity + '</td>' +
